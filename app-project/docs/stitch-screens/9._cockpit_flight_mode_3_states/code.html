@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cockpit Flight Mode (3 States) — SkyVoice</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B1220',
+        'on-background': '#FFFFFF',
+        'surface': '#16213A',
+        'on-surface': '#FFFFFF',
+        'surface-container': '#25304A',
+        'on-surface-container': '#FFFFFF',
+        'surface-variant': '#101B34',
+        'on-surface-variant': '#BBC6E7',
+        'primary': '#FFC857',
+        'on-primary': '#261900',
+        'primary-container': '#412D00',
+        'on-primary-container': '#FFEFD6',
+        'success': '#5EE6A8',
+        'on-success': '#002113',
+        'success-container': '#003823',
+        'on-success-container': '#BFFFDA',
+        'danger': '#FF6B6B',
+        'on-danger': '#410006',
+        'danger-container': '#68000F',
+        'on-danger-container': '#FFDAD8',
+        'outline': '#616B84',
+        'outline-variant': '#3C4661',
+        'cockpit-black': '#000000',
+        'on-cockpit-black': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Reddit Sans"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Reddit Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="flex flex-col gap-gutter-xs border-b border-outline-variant pb-gutter-md">
+      <h1 class="font-headline text-headline-lg-mobile text-on-background" data-design-text-token="headline-lg-mobile">Cockpit Flight Mode</h1>
+      <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+        Three cockpit states: TalkBack Prep, Black Keep-Awake Phase Deck, and Pause Menu.
+      </p>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-xl" aria-label="Cockpit flight mode states">
+
+      <!-- STATE 1: TURN TALKBACK OFF PREP -->
+      <section aria-labelledby="state1-heading" class="bg-surface border-2 border-primary rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <h2 id="state1-heading" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">State 1: Turn TalkBack Off Prep</h2>
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-md" data-design-text-token="label-md">Pre-Flight</span>
+        </div>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Suspend TalkBack/Jieshuo for direct gesture flight using app TTS + earcons, or keep TalkBack active with on-screen buttons. Screen stays awake while visible; flight saves and pauses if locked or hidden.
+        </p>
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" role="button" aria-label="I have turned TalkBack off, start gesture cockpit" class="w-full min-h-[52px] px-gutter-lg py-gutter-md rounded bg-primary text-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-background">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">touch_app</span>
+            <span data-design-text-token="label-lg">TalkBack Off · Start Gesture Flight</span>
+          </button>
+          <button type="button" role="button" aria-label="Use buttons instead of touch gestures" class="w-full min-h-[48px] px-gutter-lg py-gutter-sm rounded bg-surface-container text-on-surface border border-outline font-label text-label-lg flex items-center justify-center gap-gutter-sm hover:bg-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">smart_button</span>
+            <span data-design-text-token="label-lg">Use Buttons Instead</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STATE 2: BLACK FLYING SCREEN + PHASE DECK -->
+      <section aria-labelledby="state2-heading" class="bg-cockpit-black text-on-cockpit-black border-2 border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+          <h2 id="state2-heading" class="font-title text-title-lg text-on-cockpit-black" data-design-text-token="title-lg">State 2: Black Flying Screen</h2>
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">Keep-Awake Active</span>
+        </div>
+
+        <!-- Zone 1: Status Strip (read on demand, never auto-announced) -->
+        <div aria-label="Status strip: phase, speed, altitude, heading" class="bg-surface-variant border border-outline rounded p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Phase: Climb</span>
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Tap to speak status</span>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Speed</span>
+              <span class="font-mono text-mono-lg text-on-cockpit-black tabular-nums" data-design-text-token="mono-lg">210 kt</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Altitude</span>
+              <span class="font-mono text-mono-lg text-on-cockpit-black tabular-nums" data-design-text-token="mono-lg">8,400</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Heading</span>
+              <span class="font-mono text-mono-lg text-primary tabular-nums" data-design-text-token="mono-lg">042°</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Zone 2: Phase Actions (up to 7 items) -->
+        <div aria-label="Phase actions for Climb" class="flex flex-col gap-gutter-sm">
+          <h3 class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Phase Actions (Use Buttons Instead)</h3>
+          <ul class="flex flex-col gap-gutter-sm">
+            <li>
+              <button type="button" role="button" aria-label="Retract landing gear, currently down" class="w-full min-h-[48px] px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline font-label text-label-lg flex items-center justify-between hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-lg">1. Retract Landing Gear</span>
+                <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Down</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" role="button" aria-label="Retract flaps to 0 degrees, currently 5 degrees" class="w-full min-h-[48px] px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline font-label text-label-lg flex items-center justify-between hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-lg">2. Flaps Up (0°)</span>
+                <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">5°</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" role="button" aria-label="Set climb throttle 85 percent" class="w-full min-h-[48px] px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline font-label text-label-lg flex items-center justify-between hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-lg">3. Climb Throttle (85%)</span>
+                <span class="font-label text-label-md text-success" data-design-text-token="label-md">Active</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" role="button" aria-label="Engage autopilot heading 042" class="w-full min-h-[48px] px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline font-label text-label-lg flex items-center justify-between hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-lg">4. Autopilot HDG 042°</span>
+                <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Off</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" role="button" aria-label="Answer ATC climb clearance" class="w-full min-h-[48px] px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline font-label text-label-lg flex items-center justify-between hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-lg">5. Answer Tower Readback</span>
+                <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Chime</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Zone 3: Fixed Anchor Row -->
+        <div aria-label="Fixed cockpit anchor row" class="pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Anchor Row (Always Fixed)</span>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" role="button" aria-label="Repeat last spoken message" class="min-h-[48px] px-gutter-md py-gutter-sm rounded bg-surface-container text-on-surface border border-outline font-label text-label-md hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-md">Repeat</span>
+            </button>
+            <button type="button" role="button" aria-label="What should I do now" class="min-h-[48px] px-gutter-md py-gutter-sm rounded bg-surface-container text-on-surface border border-outline font-label text-label-md hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-md">What Now</span>
+            </button>
+            <button type="button" role="button" aria-label="Open quick actions list" class="min-h-[48px] px-gutter-md py-gutter-sm rounded bg-surface-container text-on-surface border border-outline font-label text-label-md hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-md">Quick Actions</span>
+            </button>
+            <button type="button" role="button" aria-label="Pause flight" class="min-h-[48px] px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-background">
+              <span data-design-text-token="label-md">Pause</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATE 3: PAUSE MENU -->
+      <section aria-labelledby="state3-heading" class="bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <h2 id="state3-heading" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">State 3: Pause Menu</h2>
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface font-label text-label-md" data-design-text-token="label-md">Saved</span>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" role="button" aria-label="Resume flight" class="w-full min-h-[48px] px-gutter-lg py-gutter-sm rounded bg-surface-container text-on-surface border border-outline font-label text-label-lg hover:bg-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">Resume Flight</span>
+          </button>
+          <button type="button" role="button" aria-label="Switch to Use Buttons Instead mode" class="w-full min-h-[48px] px-gutter-lg py-gutter-sm rounded bg-surface-container text-on-surface border border-outline font-label text-label-lg hover:bg-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">Use Buttons Instead</span>
+          </button>
+          <a href="../flight-report/FlightReport.html" role="button" aria-label="Finish flight and open Flight Report" class="w-full min-h-[52px] px-gutter-lg py-gutter-md rounded bg-primary text-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-background">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment_turned_in</span>
+            <span data-design-text-token="label-lg">Complete &amp; View Flight Report</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="pt-gutter-md border-t border-outline-variant">
+      <a href="../airport-gate/AirportGate.html" role="button" aria-label="Back to Airport Gate" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full min-h-[52px] px-gutter-xl py-gutter-md rounded bg-surface text-on-surface border-2 border-outline font-label text-label-lg flex items-center justify-center gap-gutter-sm hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Back to Gate</span>
+      </a>
+    </footer>
+
+  </div>
+
+
+</body></html>

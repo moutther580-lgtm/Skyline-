@@ -1,0 +1,216 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>First-Run Setup — SkyVoice</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B1220',
+        'on-background': '#FFFFFF',
+        'surface': '#16213A',
+        'on-surface': '#FFFFFF',
+        'surface-container': '#25304A',
+        'on-surface-container': '#FFFFFF',
+        'surface-variant': '#101B34',
+        'on-surface-variant': '#BBC6E7',
+        'primary': '#FFC857',
+        'on-primary': '#261900',
+        'primary-container': '#412D00',
+        'on-primary-container': '#FFEFD6',
+        'success': '#5EE6A8',
+        'on-success': '#002113',
+        'success-container': '#003823',
+        'on-success-container': '#BFFFDA',
+        'danger': '#FF6B6B',
+        'on-danger': '#410006',
+        'danger-container': '#68000F',
+        'on-danger-container': '#FFDAD8',
+        'outline': '#616B84',
+        'outline-variant': '#3C4661',
+        'cockpit-black': '#000000',
+        'on-cockpit-black': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Reddit Sans"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Reddit Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="flex flex-col gap-gutter-xs border-b border-outline-variant pb-gutter-md">
+      <p class="font-label text-label-md text-primary" data-design-text-token="label-md">SkyVoice · Step 1 of 1</p>
+      <h1 class="font-headline text-headline-lg-mobile text-on-background" data-design-text-token="headline-lg-mobile">First-Run Setup</h1>
+      <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+        Configure speech, screen reader, and offline voice checks before entering the cockpit.
+      </p>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-lg" aria-label="Setup options">
+
+      <section aria-labelledby="lang-heading" class="flex flex-col gap-gutter-sm">
+        <h2 id="lang-heading" class="font-title text-title-lg text-on-background" data-design-text-token="title-lg">1. Language</h2>
+        <div role="radiogroup" aria-labelledby="lang-heading" class="flex flex-col gap-gutter-sm">
+          <button type="button" role="radio" aria-checked="true" aria-label="English primary language, selected" class="w-full min-h-[52px] px-gutter-lg py-gutter-md rounded bg-surface-container text-on-surface border-2 border-primary flex items-center justify-between gap-gutter-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">English (Primary)</span>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-primary" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">radio_button_checked</span>
+              <span>Selected</span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section aria-labelledby="speed-heading" class="bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <h2 id="speed-heading" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">2. Game Speech Speed</h2>
+          <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">1.25x</span>
+        </div>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Controls in-flight app TTS speed when TalkBack is suspended.
+        </p>
+        <div class="flex flex-wrap gap-gutter-sm">
+          <button type="button" role="button" aria-label="Decrease speech speed by 0.25x" class="flex-1 min-h-[48px] min-w-[48px] px-gutter-sm py-gutter-sm rounded bg-surface-container text-on-surface border border-outline font-label text-label-md hover:bg-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-md">Slower (-0.25x)</span>
+          </button>
+          <button type="button" role="button" aria-label="Test current speech speed" class="flex-1 min-h-[48px] min-w-[48px] px-gutter-sm py-gutter-sm rounded bg-surface-container text-on-surface border border-outline font-label text-label-md hover:bg-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-md">Test Voice</span>
+          </button>
+          <button type="button" role="button" aria-label="Increase speech speed by 0.25x" class="flex-1 min-h-[48px] min-w-[48px] px-gutter-sm py-gutter-sm rounded bg-surface-container text-on-surface border border-outline font-label text-label-md hover:bg-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-md">Faster (+0.25x)</span>
+          </button>
+        </div>
+      </section>
+
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface text-on-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">3. TalkBack &amp; Jieshuo Check</h2>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+              <span>Active</span>
+            </span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Menus use TalkBack with sparing polite live regions (no deprecated announceForAccessibility). Cockpit mode suspends TalkBack and uses app TTS + earcons.
+          </p>
+        </header>
+        <footer>
+          <button type="button" role="button" aria-label="Run TalkBack audio check" class="w-full min-h-[48px] px-gutter-lg py-gutter-sm rounded bg-surface-container text-on-surface border border-outline font-label text-label-lg flex items-center justify-center gap-gutter-sm hover:bg-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">hearing</span>
+            <span data-design-text-token="label-lg">Run TalkBack Check</span>
+          </button>
+        </footer>
+      </article>
+
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface text-on-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">4. Offline English TTS Check</h2>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+              <span>Ready</span>
+            </span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Offline English (en-GB) voice pack is ready for cockpit speech, or you can fall back to screen-reader flight speech.
+          </p>
+        </header>
+        <footer class="flex flex-col gap-gutter-sm">
+          <button type="button" role="button" aria-label="Check or test offline English voice pack" class="w-full min-h-[48px] px-gutter-lg py-gutter-sm rounded bg-surface-container text-on-surface border border-outline font-label text-label-lg flex items-center justify-center gap-gutter-sm hover:bg-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">record_voice_over</span>
+            <span data-design-text-token="label-lg">Test Offline English Voice</span>
+          </button>
+        </footer>
+      </article>
+
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs" role="note" aria-label="Game-only disclaimer">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">info</span>
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Game-Only Disclaimer</h2>
+        </div>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          SkyVoice is an audio-first game and entertainment simulator. Never use it for real-world aviation navigation, weather decisions, or flight training.
+        </p>
+      </article>
+
+      <a href="../home-en/HomeEn.html" role="button" aria-label="Complete setup and go to Home" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[56px] px-gutter-xl py-gutter-md rounded bg-primary text-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-background transition-opacity duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">flight_takeoff</span>
+        <span data-design-text-token="label-lg">Accept &amp; Continue to Home</span>
+      </a>
+
+    </main>
+
+    <footer class="pt-gutter-md border-t border-outline-variant">
+      <a href="../home-en/HomeEn.html" role="button" aria-label="Back to Home" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full min-h-[52px] px-gutter-xl py-gutter-md rounded bg-surface text-on-surface border-2 border-outline font-label text-label-lg flex items-center justify-center gap-gutter-sm hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Back</span>
+      </a>
+    </footer>
+
+  </div>
+
+
+</body></html>

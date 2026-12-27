@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Awaz Parwaz strings. The app is English only (owner decision, 2026-12-28);
+  there is no values-ur folder. Spoken TTS lines, lessons, missions and the
+  gesture guide live in Kotlin (Content.kt / MainActivity.kt) and follow the
+  voice rules in HUMAN_CRAFT.md. Keys below cover the UI chrome wired
+  through stringResource().
+-->
+<resources>
+    <string name="app_name">Awaz Parwaz</string>
+
+    <!-- Common actions / states -->
+    <string name="action_back">Back</string>
+    <string name="action_close_menu">Close menu</string>
+    <string name="action_open_menu">Open navigation menu</string>
+    <string name="state_selected">selected</string>
+    <string name="state_not_selected">not selected</string>
+    <string name="state_on">on</string>
+    <string name="state_off">off</string>
+    <string name="menu_title">Awaz Parwaz menu</string>
+    <string name="menu_item_description">%1$s menu item</string>
+
+    <!-- Language toggle. Each label stays in its own language in every
+         locale so the pilot can always find the way back. -->
+
+    <!-- Screen titles -->
+    <string name="title_setup">Awaz Parwaz Setup</string>
+    <string name="title_account">Account</string>
+    <string name="title_create_account">Create Account</string>
+    <string name="title_my_account">My Account</string>
+    <string name="title_admin">Admin Control</string>
+    <string name="title_about">About Awaz Parwaz</string>
+    <string name="title_school">Flying School</string>
+    <string name="title_career">Survival Career</string>
+    <string name="title_planning">Flight Planning</string>
+    <string name="title_ticket">Virtual Ticket Booking</string>
+    <string name="title_hangar">Hangar</string>
+    <string name="title_gate">Airport Gate Checklist</string>
+    <string name="title_report">Flight Report</string>
+    <string name="title_atlas">World Atlas</string>
+    <string name="title_logbook">Logbook</string>
+    <string name="title_sounds">Sound Library</string>
+    <string name="title_settings">Settings</string>
+    <string name="title_help">Help and Account</string>
+    <string name="title_gestures">Gesture Guide</string>
+    <string name="title_cockpit">Cockpit — %1$s</string>
+
+    <!-- Drawer / home destinations -->
+    <string name="nav_home">Home</string>
+    <string name="nav_free_flight">Free Flight</string>
+    <string name="nav_school">Flying School</string>
+    <string name="nav_career">Survival Career</string>
+    <string name="nav_missions">Missions</string>
+    <string name="nav_atlas">World Atlas</string>
+    <string name="nav_logbook">Logbook</string>
+    <string name="nav_sounds">Sound Library</string>
+    <string name="nav_gestures">Gesture Guide</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_help">Help and Account</string>
+    <string name="nav_about">About</string>
+    <string name="nav_my_account">My Account</string>
+    <string name="nav_admin">Admin Control</string>
+    <string name="home_continue_flight">Continue Flight</string>
+    <string name="home_book_ticket">Book Virtual Ticket</string>
+    <string name="home_hangar">Hangar</string>
+    <string name="home_welcome">Welcome, pilot. Coins: %1$d. XP: %2$d. Rank: %3$s</string>
+
+    <!-- Splash / setup -->
+    <string name="splash_skip_intro">Skip intro</string>
+    <string name="splash_welcome">Awaz Parwaz. A flight simulator you fly by ear, built for blind and low vision pilots.</string>
+    <string name="setup_test_voice">Test voice and sound</string>
+    <string name="setup_continue">Continue to Home</string>
+
+    <!-- Account -->
+    <string name="account_pilot_name">Pilot name</string>
+    <string name="account_email_firebase">Email for Firebase</string>
+    <string name="account_password_firebase">Password for Firebase</string>
+    <string name="account_continue_guest">Continue as Guest</string>
+    <string name="account_sign_out">Sign out</string>
+    <string name="account_create">Create account</string>
+    <string name="account_sign_up_or_in">Sign up or sign in</string>
+
+    <!-- Settings -->
+    <string name="settings_speech_slower">Speech rate slower</string>
+    <string name="settings_speech_faster">Speech rate faster</string>
+    <string name="settings_repeat_last">Repeat last announcement</string>
+    <string name="settings_stop_speech">Stop speech</string>
+    <string name="settings_test_voice">Test voice</string>
+    <string name="settings_reset_progress">Reset progress</string>
+    <string name="settings_reset_confirm">Tap again to confirm reset</string>
+
+    <!-- Cockpit controls -->
+    <string name="cockpit_hear_status">Hear speed, altitude, heading</string>
+    <string name="cockpit_throttle_up">Throttle up</string>
+    <string name="cockpit_throttle_down">Throttle down</string>
+    <string name="cockpit_nose_up">Nose up</string>
+    <string name="cockpit_nose_down">Nose down</string>
+    <string name="cockpit_turn_left">Turn left 10 degrees</string>
+    <string name="cockpit_turn_right">Turn right 10 degrees</string>
+    <string name="cockpit_gear_down">Landing gear: down. Tap to raise</string>
+    <string name="cockpit_gear_up">Landing gear: up. Tap to lower</string>
+    <string name="cockpit_flaps_more">Flaps more</string>
+    <string name="cockpit_flaps_less">Flaps less</string>
+    <string name="cockpit_brakes_on">Brakes: on. Tap to release</string>
+    <string name="cockpit_brakes_off">Brakes: off. Tap to apply</string>
+    <string name="cockpit_autopilot_on">Autopilot: on. Tap to turn off</string>
+    <string name="cockpit_autopilot_off">Autopilot: off. Tap to turn on</string>
+    <string name="cockpit_advice">What should I do now?</string>
+    <string name="cockpit_radio">Radio: answer tower</string>
+    <string name="cockpit_use_gestures">Use gestures, black screen</string>
+    <string name="cockpit_use_buttons">Use buttons instead</string>
+    <string name="cockpit_pause">Pause flight</string>
+    <string name="cockpit_resume">Resume flight</string>
+    <string name="cockpit_finish_now">Finish flight now</string>
+    <string name="cockpit_exit">Exit flight</string>
+    <string name="cockpit_gesture_area">Gesture area — black screen, TalkBack suspended</string>
+</resources>

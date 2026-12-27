@@ -1,0 +1,235 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — SkyVoice</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B1220',
+        'on-background': '#FFFFFF',
+        'surface': '#16213A',
+        'on-surface': '#FFFFFF',
+        'surface-container': '#25304A',
+        'on-surface-container': '#FFFFFF',
+        'surface-variant': '#101B34',
+        'on-surface-variant': '#BBC6E7',
+        'primary': '#FFC857',
+        'on-primary': '#261900',
+        'primary-container': '#412D00',
+        'on-primary-container': '#FFEFD6',
+        'success': '#5EE6A8',
+        'on-success': '#002113',
+        'success-container': '#003823',
+        'on-success-container': '#BFFFDA',
+        'danger': '#FF6B6B',
+        'on-danger': '#410006',
+        'danger-container': '#68000F',
+        'on-danger-container': '#FFDAD8',
+        'outline': '#616B84',
+        'outline-variant': '#3C4661',
+        'cockpit-black': '#000000',
+        'on-cockpit-black': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Reddit Sans"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Reddit Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="flex flex-col gap-gutter-xs border-b border-outline-variant pb-gutter-md">
+      <p class="font-label text-label-md text-primary" data-design-text-token="label-md">Audio-First Flight Simulator</p>
+      <h1 class="font-headline text-headline-lg-mobile text-on-background" data-design-text-token="headline-lg-mobile">SkyVoice</h1>
+      <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+        TalkBack active for menus. Game-only simulator.
+      </p>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-lg" aria-label="Main menu">
+
+      <nav aria-label="Primary flight modes">
+        <ul class="flex flex-col gap-gutter-sm" data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive">
+          <li>
+            <a href="../cockpit-flight-mode/CockpitFlightMode.html" role="button" aria-label="Continue saved flight OPKC to OPLA at 18,000 feet" class="w-full min-h-[60px] px-gutter-lg py-gutter-md rounded-md bg-primary text-on-primary flex items-center justify-between gap-gutter-md hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-background">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-lg text-on-primary" data-design-text-token="title-lg">Continue</span>
+                <span class="font-body text-body-md text-on-primary" data-design-text-token="body-md">OPKC → OPLA · Cruise 18,000 ft</span>
+              </div>
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">play_arrow</span>
+            </a>
+          </li>
+          <li>
+            <a href="../flight-planning/FlightPlanning.html" role="button" aria-label="Free Flight: plan route, fuel, and weather" class="w-full min-h-[56px] px-gutter-lg py-gutter-md rounded bg-surface text-on-surface border border-outline flex items-center justify-between gap-gutter-md hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="inline-flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">flight_takeoff</span>
+                <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Free Flight</span>
+              </span>
+              <span class="material-symbols-outlined text-[22px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+          <li>
+            <a href="../flying-school/FlyingSchool.html" role="button" aria-label="Missions and Flying School lessons" class="w-full min-h-[56px] px-gutter-lg py-gutter-md rounded bg-surface text-on-surface border border-outline flex items-center justify-between gap-gutter-md hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="inline-flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">assignment</span>
+                <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Missions</span>
+              </span>
+              <span class="material-symbols-outlined text-[22px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+          <li>
+            <a href="../survival-career/SurvivalCareer.html" role="button" aria-label="Survival Career: virtual money, licence, company, reputation" class="w-full min-h-[56px] px-gutter-lg py-gutter-md rounded bg-surface text-on-surface border border-outline flex items-center justify-between gap-gutter-md hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="inline-flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">work</span>
+                <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Survival Career</span>
+              </span>
+              <span class="material-symbols-outlined text-[22px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+          <li>
+            <a href="../world-atlas/WorldAtlas.html" role="button" aria-label="World Atlas: explore nearby places and favourites" class="w-full min-h-[56px] px-gutter-lg py-gutter-md rounded bg-surface text-on-surface border border-outline flex items-center justify-between gap-gutter-md hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="inline-flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">explore</span>
+                <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">World Atlas</span>
+              </span>
+              <span class="material-symbols-outlined text-[22px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+          <li>
+            <a href="../logbook/Logbook.html" role="button" aria-label="Logbook: flights, certificates, badges, pilot diary" class="w-full min-h-[56px] px-gutter-lg py-gutter-md rounded bg-surface text-on-surface border border-outline flex items-center justify-between gap-gutter-md hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="inline-flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">menu_book</span>
+                <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Logbook</span>
+              </span>
+              <span class="material-symbols-outlined text-[22px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+          <li>
+            <a href="../settings/Settings.html" role="button" aria-label="Settings: voices, volumes, gestures, keyboard" class="w-full min-h-[56px] px-gutter-lg py-gutter-md rounded bg-surface text-on-surface border border-outline flex items-center justify-between gap-gutter-md hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="inline-flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">settings</span>
+                <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Settings</span>
+              </span>
+              <span class="material-symbols-outlined text-[22px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <section aria-labelledby="more-heading" class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+        <h2 id="more-heading" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Training, Fleet &amp; Support</h2>
+        <ul class="flex flex-col gap-gutter-sm">
+          <li>
+            <a href="../flying-school/FlyingSchool.html" role="button" aria-label="Flying School" class="w-full min-h-[48px] px-gutter-lg py-gutter-sm rounded bg-surface-variant text-on-surface border border-outline-variant flex items-center justify-between hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Flying School</span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+          <li>
+            <a href="../ticket-booking/TicketBooking.html" role="button" aria-label="Ticket Booking" class="w-full min-h-[48px] px-gutter-lg py-gutter-sm rounded bg-surface-variant text-on-surface border border-outline-variant flex items-center justify-between hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Ticket Booking</span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+          <li>
+            <a href="../hangar/Hangar.html" role="button" aria-label="Hangar and Maintenance" class="w-full min-h-[48px] px-gutter-lg py-gutter-sm rounded bg-surface-variant text-on-surface border border-outline-variant flex items-center justify-between hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Hangar</span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+          <li>
+            <a href="../sound-library/SoundLibrary.html" role="button" aria-label="Sound Library" class="w-full min-h-[48px] px-gutter-lg py-gutter-sm rounded bg-surface-variant text-on-surface border border-outline-variant flex items-center justify-between hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Sound Library</span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+          <li>
+            <a href="../gesture-guide/GestureGuide.html" role="button" aria-label="Gesture Guide" class="w-full min-h-[48px] px-gutter-lg py-gutter-sm rounded bg-surface-variant text-on-surface border border-outline-variant flex items-center justify-between hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Gesture Guide</span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+          <li>
+            <a href="../help-and-account/HelpAndAccount.html" role="button" aria-label="Help and Account" class="w-full min-h-[48px] px-gutter-lg py-gutter-sm rounded bg-surface-variant text-on-surface border border-outline-variant flex items-center justify-between hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Help &amp; Account</span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+    <footer class="pt-gutter-md border-t border-outline-variant">
+      <a href="../first-run-setup/FirstRunSetup.html" role="button" aria-label="Back to First-Run Setup" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full min-h-[52px] px-gutter-xl py-gutter-md rounded bg-surface text-on-surface border-2 border-outline font-label text-label-lg flex items-center justify-center gap-gutter-sm hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Back to Setup</span>
+      </a>
+    </footer>
+
+  </div>
+
+
+</body></html>
